@@ -55,6 +55,9 @@ jobs:
         uses: actions/setup-go@b7ad1dad31e06c5925ef5d2fc7ad053ef454303e # v7.0.0
         with:
           go-version: '1.27'
+          # Scan with the newest 1.27 patch release: the runner's cached 1.27
+          # can lag behind, and govulncheck then reports stdlib fixes we have.
+          check-latest: true
           cache: true
 
       - name: Run govulncheck
