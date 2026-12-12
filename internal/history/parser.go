@@ -78,11 +78,24 @@ func unescape(s string) string {
 	return sb.String()
 }
 
+// scanLF is bufio.ScanLines without dropping a trailing '\r': fish splits
+// its history file on '\n' only, so a '\r' belongs to the command.
+func scanLF(data []byte, atEOF bool) (advance int, token []byte, err error) {
+	if i := bytes.IndexByte(data, '\n'); i >= 0 {
+		return i + 1, data[:i], nil
+	}
+	if atEOF && len(data) > 0 {
+		return len(data), data, nil
+	}
+	return 0, nil, nil
+}
+
 // parseReader parses Fish shell history entries from an io.Reader.
 // This is exported for testing purposes.
 func parseReader(r io.Reader) []Entry {
 	var entries []Entry
 	scanner := bufio.NewScanner(r)
+	scanner.Split(scanLF)
 
 	// Lines are inspected as bytes and only the fields kept are converted to
 	// strings: scanner.Text would allocate for every line, including the
