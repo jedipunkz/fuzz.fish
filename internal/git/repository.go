@@ -6,8 +6,8 @@ import (
 	"strconv"
 	"strings"
 
-	gogit "github.com/go-git/go-git/v5"
-	"github.com/go-git/go-git/v5/plumbing"
+	gogit "github.com/go-git/go-git/v6"
+	"github.com/go-git/go-git/v6/plumbing"
 )
 
 // Branch represents a git branch
@@ -33,7 +33,7 @@ func NewRepository(path string) *Repository {
 
 // IsRepo checks if the path is a git repository
 func (r *Repository) IsRepo() bool {
-	_, err := gogit.PlainOpenWithOptions(r.Path, &gogit.PlainOpenOptions{DetectDotGit: true, EnableDotGitCommonDir: true})
+	_, err := gogit.PlainOpenWithOptions(r.Path, &gogit.PlainOpenOptions{DetectDotGit: true})
 	return err == nil
 }
 
@@ -43,7 +43,7 @@ func (r *Repository) Branches() ([]Branch, error) {
 	//nolint:prealloc // branch count is unknown until refs are iterated
 	var branches []Branch
 
-	repo, err := gogit.PlainOpenWithOptions(r.Path, &gogit.PlainOpenOptions{DetectDotGit: true, EnableDotGitCommonDir: true})
+	repo, err := gogit.PlainOpenWithOptions(r.Path, &gogit.PlainOpenOptions{DetectDotGit: true})
 	if err != nil {
 		return branches, err
 	}
