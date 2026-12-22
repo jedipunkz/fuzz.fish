@@ -5,8 +5,8 @@ import (
 	"strconv"
 	"strings"
 
-	gogit "github.com/go-git/go-git/v5"
-	"github.com/go-git/go-git/v5/plumbing"
+	gogit "github.com/go-git/go-git/v6"
+	"github.com/go-git/go-git/v6/plumbing"
 )
 
 // commitLimit caps how many commits are read from the log. Large repositories
@@ -63,7 +63,7 @@ func (r *Repository) RecentCommits(hash string, limit int) []Commit {
 		return nil
 	}
 
-	repo, err := gogit.PlainOpenWithOptions(r.Path, &gogit.PlainOpenOptions{DetectDotGit: true, EnableDotGitCommonDir: true})
+	repo, err := gogit.PlainOpenWithOptions(r.Path, &gogit.PlainOpenOptions{DetectDotGit: true})
 	if err != nil {
 		return nil
 	}
