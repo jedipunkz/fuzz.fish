@@ -256,3 +256,12 @@ func TestNewParser_FallsBackToHome(t *testing.T) {
 		t.Errorf("NewParser().Path = %q, want %q", got, want)
 	}
 }
+
+// fish splits history lines on '\n' only, so a '\r' at the end of a command
+// is part of the command. Found by TestRapidParseRoundTrip.
+func TestParseReader_KeepsTrailingCR(t *testing.T) {
+	entries := parseReader(strings.NewReader("- cmd: \r\n  when: 1\n  paths:\n    - /tmp\r\n"))
+	if len(entries) != 1 || entries[0].Cmd != "\r" || len(entries[0].Paths) != 1 || entries[0].Paths[0] != "/tmp\r" {
+		t.Fatalf("parseReader = %#v, want Cmd %q and Paths [%q]", entries, "\r", "/tmp\r")
+	}
+}
